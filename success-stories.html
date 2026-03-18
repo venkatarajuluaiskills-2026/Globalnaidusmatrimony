@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Success Stories – Global Naidu Matrimony</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
+      <div class="navbar-title">
+        <span class="navbar-title-main">Global Naidu Matrimony</span>
+        <span class="navbar-title-sub">The No.1 Matrimony for Naidus</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <a href="index.html">Home</a><a href="search.html">Search</a>
+      <a href="success-stories.html" class="active">Success Stories</a>
+      <a href="dashboard.html" class="nav-dashboard-link" style="display:none">My Dashboard</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-nav-login nav-login-link">Login</a>
+      <a href="register.html" class="btn btn-nav-register nav-register-link">Register Free</a>
+      <a href="#" class="btn btn-sm nav-logout-link" style="display:none;color:white;border:1.5px solid rgba(255,255,255,.5);background:transparent;">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Our Happy Couples 💑</h1>
+  <p>Real love stories from the Naidu community that found their perfect match through us</p>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>›</span><span class="breadcrumb-current">Success Stories</span>
+  </div>
+</div>
+
+<!-- STATS ROW -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item"><span class="stat-number">5,000+</span><span class="stat-label">Couples Married</span></div>
+    <div class="stat-item"><span class="stat-number">10+</span><span class="stat-label">Years of Success</span></div>
+    <div class="stat-item"><span class="stat-number">98%</span><span class="stat-label">Satisfaction Rate</span></div>
+    <div class="stat-item"><span class="stat-number">All India</span><span class="stat-label">Coverage</span></div>
+  </div>
+</div>
+
+<!-- TESTIMONIAL FEATURE -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-divider"><span>❋</span></div>
+      <h2>Stories of Love &amp; Joy</h2>
+      <p>Every match tells a story. Here are some of the beautiful journeys our members have shared with us.</p>
+    </div>
+    <div class="stories-grid" id="stories-grid-main">
+      <div style="grid-column:1/-1;text-align:center;padding:60px;"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHARE YOUR STORY CTA -->
+<section class="section" style="background:linear-gradient(135deg,var(--maroon-dark),var(--crimson));text-align:center;padding:60px 24px;">
+  <div style="max-width:600px;margin:0 auto;">
+    <div style="font-size:2.5rem;margin-bottom:16px;">💌</div>
+    <h2 style="color:white;margin-bottom:12px;">Found Your Match Through Us?</h2>
+    <p style="color:rgba(255,255,255,0.75);margin-bottom:28px;">Share your success story and inspire thousands of other families. Your story could be the reason someone finds their perfect match!</p>
+    <button class="btn btn-gold btn-lg" onclick="document.getElementById('share-story-modal').classList.remove('hidden')">Share Your Story →</button>
+  </div>
+</section>
+
+<!-- CTA REGISTER -->
+<section class="section section-alt" style="text-align:center;padding:60px 24px;">
+  <div class="section-divider"><span>❋</span></div>
+  <h2 style="margin-bottom:12px;">Your Story Could Be Next</h2>
+  <p style="color:var(--text-light);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;">Join 50,000+ verified Naidu profiles today and take the first step towards your happily ever after.</p>
+  <a href="register.html" class="btn btn-primary btn-lg">Register Free Today →</a>
+</section>
+
+<!-- SHARE STORY MODAL -->
+<div class="modal-overlay hidden" id="share-story-modal">
+  <div class="modal-card" style="max-width:540px;">
+    <h3 style="text-align:center;">Share Your Success Story</h3>
+    <p style="text-align:center;margin-bottom:24px;">Your story will inspire thousands of Naidu families!</p>
+    <div class="form-group">
+      <label class="form-label">Bride &amp; Groom Names</label>
+      <input type="text" id="story-names" class="form-control" placeholder="e.g. Lakshmi & Ravi"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Marriage Month/Year</label>
+        <input type="text" id="story-date" class="form-control" placeholder="e.g. March 2025"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">City</label>
+        <input type="text" id="story-city" class="form-control" placeholder="e.g. Hyderabad"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your Testimonial</label>
+      <textarea id="story-text" class="form-control" rows="4" placeholder="Share how you found your perfect match through Global Naidu Matrimony..."></textarea>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="submitStory()">Submit Story</button>
+    <div style="text-align:center;margin-top:12px;">
+      <button onclick="document.getElementById('share-story-modal').classList.add('hidden')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.85rem;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;">
+      <span style="font-size:0.82rem;">© 2026 Global Naidu Matrimony. All rights reserved.</span>
+      <div style="display:flex;gap:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,.6);font-size:0.82rem;">Home</a>
+        <a href="search.html" style="color:rgba(255,255,255,.6);font-size:0.82rem;">Search</a>
+        <a href="register.html" style="color:rgba(255,255,255,.6);font-size:0.82rem;">Register</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FIREBASE SDK (COMPAT) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script src="app.js"></script>
+<script>
+const PALETTE = [
+  ['linear-gradient(135deg,#c2185b,#880e4f)', 'linear-gradient(135deg,#1565c0,#0d47a1)'],
+  ['linear-gradient(135deg,#d81b60,#ad1457)', 'linear-gradient(135deg,#1976d2,#1565c0)'],
+  ['linear-gradient(135deg,#8e24aa,#6a1b9a)', 'linear-gradient(135deg,#0288d1,#01579b)'],
+  ['linear-gradient(135deg,#e91e63,#c2185b)', 'linear-gradient(135deg,#43a047,#2e7d32)'],
+  ['linear-gradient(135deg,#f06292,#e91e63)', 'linear-gradient(135deg,#26a69a,#00897b)'],
+  ['linear-gradient(135deg,#ba68c8,#8e24aa)', 'linear-gradient(135deg,#66bb6a,#43a047)'],
+];
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await initializeApp();
+  updateNav();
+  await renderStories();
+  document.querySelectorAll('.nav-logout-link').forEach(btn => btn.addEventListener('click', e => { e.preventDefault(); logout(); }));
+});
+
+async function renderStories() {
+  const grid = document.getElementById('stories-grid-main');
+  const stories = await getSuccessStories();
+  if (!stories.length) { grid.innerHTML = '<div class="empty-state"><p>No stories yet. Be the first to share!</p></div>'; return; }
+  grid.innerHTML = stories.map((s, i) => {
+    const names = s.brideName.split(' & ');
+    const [c1, c2] = PALETTE[i % PALETTE.length];
+    return `<div class="story-card">
+      <div class="story-couple" style="gap:20px;">
+        <div style="position:relative;width:90px;height:56px;flex-shrink:0;">
+          <div class="avatar" style="background:${c1};width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:white;border:3px solid white;position:absolute;left:0;top:0;">${names[0]?.[0]||'B'}</div>
+          <div class="avatar" style="background:${c2};width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:white;border:3px solid white;position:absolute;left:28px;top:0;box-shadow:0 2px 8px rgba(0,0,0,.15);">${names[1]?.[0]||'G'}</div>
+        </div>
+        <div style="margin-left:4px;">
+          <div class="story-couple-names">${s.brideName}</div>
+          <div class="story-couple-date">💒 Married: ${s.marriedDate}</div>
+        </div>
+      </div>
+      <div class="story-testimonial">"${s.testimonial}"</div>
+      <div class="story-location">📍 ${s.city}</div>
+    </div>`;
+  }).join('');
+}
+
+async function submitStory() {
+  const names = document.getElementById('story-names').value.trim();
+  const date  = document.getElementById('story-date').value.trim();
+  const city  = document.getElementById('story-city').value.trim();
+  const text  = document.getElementById('story-text').value.trim();
+  if (!names || !text) { showToast('Please fill in the names and testimonial.', 'error'); return; }
+  const id = await generateStoryId();
+  const story = { id, brideName: names, marriedDate: date || 'Recently', city: city || 'India', testimonial: text };
+  await saveSuccessStory(story);
+  document.getElementById('share-story-modal').classList.add('hidden');
+  showToast('Thank you! Your story has been submitted.', 'success');
+  await renderStories();
+}
+</script>
+</body>
+</html>

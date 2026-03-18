@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile – Global Naidu Matrimony</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
+      <div class="navbar-title">
+        <span class="navbar-title-main">Global Naidu Matrimony</span>
+        <span class="navbar-title-sub">The No.1 Matrimony for Naidus</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <a href="index.html">Home</a><a href="search.html">Search</a>
+      <a href="dashboard.html" class="nav-dashboard-link" style="display:none">My Dashboard</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-nav-login nav-login-link">Login</a>
+      <a href="register.html" class="btn btn-nav-register nav-register-link">Register Free</a>
+      <a href="#" class="btn btn-sm nav-logout-link" style="display:none;color:white;border:1.5px solid rgba(255,255,255,.5);background:transparent;">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div style="max-width:960px;margin:0 auto;padding:40px 24px;" id="profile-page-container">
+  <div class="loading-spinner" id="profile-loading"><div class="spinner"></div></div>
+  <div id="profile-content" style="display:none;"></div>
+</div>
+
+<!-- FIREBASE SDK (COMPAT) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await initializeApp();
+  updateNav();
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  if (!id) { window.location.href='search.html'; return; }
+  const profile = await getProfileById(id);
+  
+  document.getElementById('profile-loading').style.display = 'none';
+  if (!profile) {
+    document.getElementById('profile-content').innerHTML = '<div class="empty-state"><h3>Profile not found</h3><a href="search.html" class="btn btn-primary" style="margin-top:16px;">Browse Profiles</a></div>';
+  } else {
+    renderProfile(profile);
+  }
+  document.getElementById('profile-content').style.display = '';
+
+  document.querySelectorAll('.nav-logout-link').forEach(btn => btn.addEventListener('click', e => { e.preventDefault(); logout(); }));
+});
+
+function renderProfile(p) {
+  const user = getCurrentUser();
+  const isOwn = user && user.id === p.id;
+  const gradient = p.gender === 'Female' ? 'linear-gradient(135deg,#c2185b,#880e4f)' : 'linear-gradient(135deg,#1565c0,#0d47a1)';
+  const isAdmin = localStorage.getItem('gnm_admin') === 'true';
+  const canView = !!user || isAdmin;
+
+  document.getElementById('profile-content').innerHTML = `
+    <!-- BREADCRUMB -->
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:20px;font-size:0.82rem;color:var(--text-muted);">
+      <a href="index.html" style="color:var(--maroon);">Home</a><span>›</span>
+      <a href="search.html" style="color:var(--maroon);">Search</a><span>›</span>
+      <span>${p.name}</span>
+    </div>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header-card">
+      <div class="profile-header-banner"></div>
+      <div class="profile-header-body">
+        <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;">
+          <div>
+            <div class="profile-large-avatar" style="background:${gradient}">${getInitials(p.name)}</div>
+          </div>
+          <div style="flex:1;">
+            <h2 class="profile-meta-name">${p.name}</h2>
+            <div class="profile-meta-id">${p.id}</div>
+            <div class="profile-meta-chips" style="margin-bottom:16px;">
+              ${p.verified ? '<span class="chip chip-maroon">✔ Verified</span>' : ''}
+              ${p.premium ? '<span class="chip chip-gold">⭐ Premium Member</span>' : ''}
+              <span class="chip">${p.maritalStatus}</span>
+              <span class="chip">${p.subCaste || 'Naidu'}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.88rem;color:var(--text-medium);">
+              <span>🎂 <strong>${p.age} years</strong></span>
+              <span>📏 <strong>${p.height}</strong></span>
+              <span>📍 <strong>${p.city}, ${p.state}</strong></span>
+              <span>🎓 <strong>${p.education}</strong></span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:160px;">
+            ${isOwn ? '' : `
+              <button class="btn btn-primary" onclick="handleSendInterest('${p.id}')">Send Interest ❤</button>
+              <button class="btn btn-secondary" onclick="handleShortlist('${p.id}')">☆ Shortlist</button>
+              <button class="btn btn-sm" style="background:#fce4ec;color:#c62828;border:none;" onclick="handleBlock('${p.id}')">🚫 Block</button>
+            `}
+            ${isOwn ? '<a href="#" style="font-size:0.85rem;color:var(--maroon);font-weight:600;">Edit My Profile →</a>' : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="profile-section-card">
+      <div class="profile-section-title">👤 About ${p.name.split(' ')[0]}</div>
+      <p style="color:var(--text-light);line-height:1.8;font-size:0.92rem;">${p.about || 'No description provided yet.'}</p>
+    </div>
+
+    <!-- PERSONAL DETAILS -->
+    <div class="profile-section-card">
+      <div class="profile-section-title">🪷 Personal Information</div>
+      <div class="profile-detail-grid">
+        <div class="detail-item"><div class="detail-label">Date of Birth</div><div class="detail-value">${p.dob || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Height</div><div class="detail-value">${p.height || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Complexion</div><div class="detail-value">${p.complexion || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Marital Status</div><div class="detail-value">${p.maritalStatus || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Religion</div><div class="detail-value">${p.religion || 'Hindu'}</div></div>
+        <div class="detail-item"><div class="detail-label">Caste / Sub-Caste</div><div class="detail-value">${p.caste || 'Naidu'} / ${p.subCaste || 'N/A'}</div></div>
+      </div>
+    </div>
+
+    <!-- RELIGIOUS DETAILS -->
+    <div class="profile-section-card">
+      <div class="profile-section-title">🕉 Religious / Horoscope Details</div>
+      <div class="profile-detail-grid">
+        <div class="detail-item"><div class="detail-label">Gotra</div><div class="detail-value">${p.gotra || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Star (Nakshatra)</div><div class="detail-value">${p.star || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Rasi (Zodiac)</div><div class="detail-value">${p.rasi || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Profile For</div><div class="detail-value">${p.profileFor || 'Self'}</div></div>
+      </div>
+      <div style="margin-top:16px;background:var(--gold-pale);border-radius:8px;padding:16px;font-size:0.82rem;color:var(--text-medium);">
+        🔮 <em>Detailed horoscope chart available upon mutual interest acceptance.</em>
+      </div>
+    </div>
+
+    <!-- EDUCATION & CAREER -->
+    <div class="profile-section-card">
+      <div class="profile-section-title">🎓 Education &amp; Career</div>
+      <div class="profile-detail-grid">
+        <div class="detail-item"><div class="detail-label">Education</div><div class="detail-value">${p.education || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Occupation</div><div class="detail-value">${p.occupation || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Annual Income</div><div class="detail-value">${p.annualIncome || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Company / Employer</div><div class="detail-value">${p.companyName || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Location</div><div class="detail-value">${p.city}, ${p.state}, ${p.country || 'India'}</div></div>
+      </div>
+    </div>
+
+    <!-- FAMILY DETAILS -->
+    <div class="profile-section-card">
+      <div class="profile-section-title">👨‍👩‍👧‍👦 Family Background</div>
+      <div class="profile-detail-grid">
+        <div class="detail-item"><div class="detail-label">Father's Name</div><div class="detail-value">${p.fatherName || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Father's Occupation</div><div class="detail-value">${p.fatherOccupation || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Mother's Occupation</div><div class="detail-value">${p.motherOccupation || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Siblings</div><div class="detail-value">${p.siblings || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Family Type</div><div class="detail-value">${p.familyType || 'N/A'}</div></div>
+        <div class="detail-item"><div class="detail-label">Family Status</div><div class="detail-value">${p.familyStatus || 'N/A'}</div></div>
+      </div>
+    </div>
+
+    <!-- PARTNER PREFERENCES -->
+    <div class="profile-section-card">
+      <div class="profile-section-title">💑 Partner Preferences</div>
+      <div class="profile-detail-grid">
+        <div class="detail-item"><div class="detail-label">Age Range</div><div class="detail-value">${p.partnerAgeFrom} – ${p.partnerAgeTo} years</div></div>
+        <div class="detail-item"><div class="detail-label">Preferred Height</div><div class="detail-value">${p.partnerHeight || 'Any'}</div></div>
+        <div class="detail-item"><div class="detail-label">Preferred Education</div><div class="detail-value">${p.partnerEducation || 'Any'}</div></div>
+        <div class="detail-item"><div class="detail-label">Preferred Occupation</div><div class="detail-value">${p.partnerOccupation || 'Any'}</div></div>
+        <div class="detail-item"><div class="detail-label">Preferred Location</div><div class="detail-value">${p.partnerLocation || 'Any'}</div></div>
+      </div>
+    </div>
+
+    <!-- CONTACT (blurred if not logged in) -->
+    <div class="profile-section-card">
+      <div class="profile-section-title">📞 Contact Information</div>
+      ${canView ? `
+        <div style="background:var(--gold-pale);border-radius:10px;padding:20px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="detail-item"><div class="detail-label">Mobile</div><div class="detail-value" style="font-size:1.1rem;font-weight:700;color:var(--maroon);">+91 ${p.mobile || 'XXXXXXXXXX'}</div></div>
+            <div class="detail-item"><div class="detail-label">Email</div><div class="detail-value">${p.email || 'N/A'}</div></div>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:10px;">⚠ Please communicate through official channels and involve family members before sharing personal information.</p>
+        </div>
+      ` : `
+        <div style="background:var(--bg-light);border-radius:10px;padding:24px;text-align:center;border:2px dashed var(--border);">
+          <div style="font-size:2rem;margin-bottom:8px;">🔒</div>
+          <h4 style="color:var(--maroon);margin-bottom:8px;">Login to View Contact Details</h4>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Register or login for free to view contact information</p>
+          <div style="display:flex;gap:12px;justify-content:center;">
+            <a href="register.html" class="btn btn-primary">Register Free</a>
+            <a href="login.html" class="btn btn-secondary">Login</a>
+          </div>
+        </div>
+      `}
+    </div>
+
+    <!-- MEMBER SINCE -->
+    <div style="text-align:center;padding:20px;font-size:0.82rem;color:var(--text-muted);">
+      Profile ID: <strong>${p.id}</strong> &nbsp;|&nbsp; Member since: <strong>${p.joinDate || 'N/A'}</strong>
+    </div>
+  `;
+
+  document.title = `${p.name} (${p.id}) – Global Naidu Matrimony`;
+}
+
+async function handleSendInterest(id) {
+  const user = getCurrentUser();
+  if (!user) { window.location.href='login.html'; return; }
+  const interests = await getInterests();
+  const existing = interests.find(i => i.from === user.id && i.to === id);
+  if (existing) { showToast('Interest already sent!', 'info'); return; }
+  await saveInterest({ from: user.id, to: id, date: new Date().toISOString(), status: 'Pending' });
+  showToast('Interest sent successfully! ❤', 'success');
+}
+
+function handleShortlist(id) {
+  const user = getCurrentUser();
+  if (!user) { window.location.href='login.html'; return; }
+  const key = `gnm_shortlist_${user.id}`;
+  const list = JSON.parse(localStorage.getItem(key) || '[]');
+  if (!list.includes(id)) { list.push(id); localStorage.setItem(key, JSON.stringify(list)); showToast('Profile shortlisted! ★', 'success'); }
+  else { showToast('Already in shortlist!', 'info'); }
+}
+
+function handleBlock(id) {
+  const user = getCurrentUser();
+  if (!user) { window.location.href='login.html'; return; }
+  showToast('Profile has been blocked and reported.', 'info');
+}
+</script>
+</body>
+</html>

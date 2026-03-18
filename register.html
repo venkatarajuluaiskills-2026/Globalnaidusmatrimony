@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Free – Global Naidu Matrimony</title>
+  <meta name="description" content="Create your free profile on Global Naidu Matrimony and find your perfect Naidu life partner."/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
+      <div class="navbar-title">
+        <span class="navbar-title-main">Global Naidu Matrimony</span>
+        <span class="navbar-title-sub">The No.1 Matrimony for Naidus</span>
+      </div>
+    </a>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-nav-login nav-login-link">Login</a>
+      <a href="dashboard.html" class="btn btn-nav-register nav-dashboard-link" style="display:none">My Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero" style="padding:36px 24px;">
+  <h1 style="font-size:2rem;">Create Your Free Profile</h1>
+  <p>Join 50,000+ Naidu profiles — It's free, simple, and secure</p>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>›</span><span class="breadcrumb-current">Register</span>
+  </div>
+</div>
+
+<div class="register-page">
+  <!-- Step Progress -->
+  <div class="step-progress">
+    <div class="step-dot active" id="dot-1">1</div>
+    <div class="step-line" id="line-1"></div>
+    <div class="step-dot" id="dot-2">2</div>
+    <div class="step-line" id="line-2"></div>
+    <div class="step-dot" id="dot-3">3</div>
+    <div class="step-line" id="line-3"></div>
+    <div class="step-dot" id="dot-4">4</div>
+  </div>
+
+  <!-- STEP 1: Basic Info -->
+  <div class="step-panel active" id="step-1">
+    <div class="step-panel-card">
+      <h3>Basic Information</h3>
+      <p>Tell us about yourself to get started</p>
+      <div class="form-group">
+        <label class="form-label">Profile For *</label>
+        <select name="profileFor" class="form-control" required>
+          <option value="">Select</option>
+          <option value="Self">Myself</option>
+          <option value="Son">Son</option>
+          <option value="Daughter">Daughter</option>
+          <option value="Brother">Brother</option>
+          <option value="Sister">Sister</option>
+          <option value="Relative">Relative / Friend</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Gender *</label>
+        <select name="gender" class="form-control" required>
+          <option value="">Select Gender</option>
+          <option value="Male">Male (Groom)</option>
+          <option value="Female">Female (Bride)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input type="text" name="name" class="form-control" placeholder="Enter your full name" required/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date of Birth *</label>
+          <input type="date" name="dob" class="form-control" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number *</label>
+          <input type="tel" name="mobile" class="form-control" placeholder="10-digit mobile" maxlength="10" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" name="email" class="form-control" placeholder="your@email.com"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <input type="password" name="password" class="form-control" placeholder="Min. 6 characters" required minlength="6"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password *</label>
+          <input type="password" name="confirmPassword" class="form-control" placeholder="Re-enter password" required/>
+        </div>
+      </div>
+      <div class="step-nav">
+        <div></div>
+        <button class="btn btn-primary" onclick="nextStep()">Next: Personal Details →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: Personal Details -->
+  <div class="step-panel" id="step-2">
+    <div class="step-panel-card">
+      <h3>Personal Details</h3>
+      <p>Your physical and religious characteristics</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Height *</label>
+          <select name="height" class="form-control" required>
+            <option value="">Select Height</option>
+            <option>4'10"</option><option>4'11"</option><option>5'0"</option><option>5'1"</option>
+            <option>5'2"</option><option>5'3"</option><option>5'4"</option><option>5'5"</option>
+            <option>5'6"</option><option>5'7"</option><option>5'8"</option><option>5'9"</option>
+            <option>5'10"</option><option>5'11"</option><option>6'0"</option><option>6'1"</option><option>6'2"</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Complexion</label>
+          <select name="complexion" class="form-control">
+            <option value="">Select</option>
+            <option>Very Fair</option><option>Fair</option><option>Wheatish Fair</option>
+            <option>Wheatish</option><option>Dark</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Marital Status *</label>
+          <select name="maritalStatus" class="form-control" required>
+            <option value="">Select</option>
+            <option>Never Married</option><option>Divorced</option>
+            <option>Widowed</option><option>Awaiting Divorce</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sub-Caste</label>
+          <select name="subCaste" class="form-control">
+            <option value="">Select</option>
+            <option>Kamma Naidu</option><option>Velama Naidu</option>
+            <option>Kapu Naidu</option><option>Balija Naidu</option>
+            <option>Rajaka Naidu</option><option>Other Naidu</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Gotra</label>
+          <input type="text" name="gotra" class="form-control" placeholder="e.g. Kashyapa"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Star (Nakshatra)</label>
+          <select name="star" class="form-control">
+            <option value="">Select Star</option>
+            <option>Ashwini</option><option>Bharani</option><option>Krittika</option><option>Rohini</option>
+            <option>Mrigasira</option><option>Ardra</option><option>Punarvasu</option><option>Pushya</option>
+            <option>Ashlesha</option><option>Magha</option><option>Purva Phalguni</option><option>Uttara</option>
+            <option>Hasta</option><option>Chitra</option><option>Swati</option><option>Visakha</option>
+            <option>Anuradha</option><option>Jyeshta</option><option>Mula</option><option>Purvashadha</option>
+            <option>Uttarashadha</option><option>Sravana</option><option>Dhanistha</option><option>Shatabhisha</option>
+            <option>Poorvabhadra</option><option>Uttarabhadra</option><option>Revati</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Rasi (Zodiac)</label>
+        <select name="rasi" class="form-control">
+          <option value="">Select Rasi</option>
+          <option>Mesha</option><option>Vrishabha</option><option>Mithuna</option><option>Kataka</option>
+          <option>Simha</option><option>Kanya</option><option>Tula</option><option>Vrischika</option>
+          <option>Dhanus</option><option>Makara</option><option>Kumbha</option><option>Meena</option>
+        </select>
+      </div>
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep()">Next: Education & Career →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: Education & Career -->
+  <div class="step-panel" id="step-3">
+    <div class="step-panel-card">
+      <h3>Education &amp; Career</h3>
+      <p>Your professional background and location</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Highest Education *</label>
+          <select name="education" class="form-control" required>
+            <option value="">Select</option>
+            <option>10th / SSLC</option><option>12th / HSC</option><option>Diploma</option>
+            <option>B.A.</option><option>B.Sc.</option><option>B.Com.</option><option>B.Tech / B.E.</option>
+            <option>BCA</option><option>MBBS</option><option>LLB</option><option>B.Pharm</option>
+            <option>B.Sc. (Nursing)</option><option>MBA</option><option>M.A.</option><option>M.Sc.</option>
+            <option>M.Com.</option><option>M.Tech / M.E.</option><option>MCA</option><option>MD / MS</option>
+            <option>LLM</option><option>CA</option><option>Ph.D.</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Occupation *</label>
+          <input type="text" name="occupation" class="form-control" placeholder="e.g. Software Engineer" required/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Annual Income</label>
+          <select name="annualIncome" class="form-control">
+            <option value="">Select Income</option>
+            <option>Below 1 Lakh</option><option>1-3 Lakhs</option><option>3-5 Lakhs</option>
+            <option>5-7 Lakhs</option><option>7-10 Lakhs</option><option>10-15 Lakhs</option>
+            <option>15-20 Lakhs</option><option>20-30 Lakhs</option><option>30-50 Lakhs</option>
+            <option>50 Lakhs+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company / Employer</label>
+          <input type="text" name="companyName" class="form-control" placeholder="Company name"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">City *</label>
+          <input type="text" name="city" class="form-control" placeholder="City" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">State *</label>
+          <select name="state" class="form-control" required>
+            <option value="">Select State</option>
+            <option>Andhra Pradesh</option><option>Telangana</option><option>Tamil Nadu</option>
+            <option>Kerala</option><option>Karnataka</option><option>Maharashtra</option>
+            <option>Delhi</option><option>Uttar Pradesh</option><option>Gujarat</option>
+            <option>Rajasthan</option><option>West Bengal</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">About Yourself</label>
+        <textarea name="about" class="form-control" rows="4" placeholder="Write a few lines about yourself, your personality, interests..."></textarea>
+      </div>
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep()">Next: Partner Preferences →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: Partner Preferences -->
+  <div class="step-panel" id="step-4">
+    <div class="step-panel-card">
+      <h3>Partner Preferences</h3>
+      <p>Tell us what you're looking for in your life partner</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Partner Age (From)</label>
+          <input type="number" name="partnerAgeFrom" class="form-control" placeholder="22" min="18" max="70"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Partner Age (To)</label>
+          <input type="number" name="partnerAgeTo" class="form-control" placeholder="35" min="18" max="70"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Preferred Height</label>
+          <input type="text" name="partnerHeight" class="form-control" placeholder="e.g. 5'5\" and above"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Marital Status</label>
+          <select name="partnerMaritalStatus" class="form-control">
+            <option value="">Any</option>
+            <option>Never Married</option><option>Divorced</option><option>Widowed</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Education</label>
+        <input type="text" name="partnerEducation" class="form-control" placeholder="e.g. Graduate and above"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Occupation</label>
+        <input type="text" name="partnerOccupation" class="form-control" placeholder="e.g. Any Professional"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Location</label>
+        <input type="text" name="partnerLocation" class="form-control" placeholder="e.g. Tamil Nadu, Andhra Pradesh"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Father's Name</label>
+        <input type="text" name="fatherName" class="form-control" placeholder="Father's full name"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Father's Occupation</label>
+          <input type="text" name="fatherOccupation" class="form-control" placeholder="His occupation"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mother's Occupation</label>
+          <input type="text" name="motherOccupation" class="form-control" placeholder="Her occupation"/>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button class="btn btn-gold btn-lg" onclick="nextStep()">✔ Create My Profile Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;font-size:0.85rem;color:var(--text-muted);">
+    Already have an account? <a href="login.html" style="color:var(--maroon);font-weight:600;">Login here</a>
+  </div>
+</div>
+
+
+<!-- FIREBASE SDK (COMPAT) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script>
+// Extra: password match validation
+document.querySelector('[name="confirmPassword"]')?.addEventListener('blur', function() {
+  const pass = document.querySelector('[name="password"]')?.value;
+  if (this.value !== pass) {
+    showToast('Passwords do not match!', 'error');
+    this.classList.add('invalid');
+  } else { this.classList.remove('invalid'); }
+});
+</script>
+</body>
+</html>

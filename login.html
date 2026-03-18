@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – Global Naidu Matrimony</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7b1c1c" />
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
+      <div class="navbar-title">
+        <span class="navbar-title-main">Global Naidu Matrimony</span>
+        <span class="navbar-title-sub">The No.1 Matrimony for Naidus</span>
+      </div>
+    </a>
+    <div class="navbar-actions">
+      <a href="register.html" class="btn btn-nav-register">Register Free</a>
+    </div>
+  </div>
+</nav>
+
+<div style="min-height:calc(100vh - 70px);display:grid;grid-template-columns:1fr 1fr;background:var(--bg-light);">
+  <!-- LEFT PANEL -->
+  <div style="background:linear-gradient(135deg,var(--maroon-dark),var(--crimson));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 48px;color:white;">
+    <div style="font-size:3rem;margin-bottom:20px;">❤</div>
+    <h2 style="color:white;text-align:center;margin-bottom:12px;">Welcome Back to Global Naidu Matrimony</h2>
+    <p style="color:rgba(255,255,255,0.75);text-align:center;margin-bottom:40px;max-width:340px;">Your journey to finding the perfect Naidu life partner continues. Log in to see your matches and new interests received.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:310px;">
+      <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:16px;display:flex;gap:12px;align-items:center;">
+        <span style="font-size:1.5rem;">✔</span>
+        <div><div style="font-weight:600;font-size:0.9rem;">100% Verified Profiles</div><div style="font-size:0.78rem;opacity:0.7;">All phone numbers verified via OTP</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:16px;display:flex;gap:12px;align-items:center;">
+        <span style="font-size:1.5rem;">🔒</span>
+        <div><div style="font-weight:600;font-size:0.9rem;">Safe &amp; Secure</div><div style="font-size:0.78rem;opacity:0.7;">Your data is protected and private</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:16px;display:flex;gap:12px;align-items:center;">
+        <span style="font-size:1.5rem;">🏆</span>
+        <div><div style="font-weight:600;font-size:0.9rem;">5,000+ Success Stories</div><div style="font-size:0.78rem;opacity:0.7;">Couples married through our platform</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL — FORM -->
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 48px;">
+    <div style="width:100%;max-width:420px;">
+      <h2 style="margin-bottom:6px;">Login to Your Account</h2>
+      <p style="color:var(--text-muted);margin-bottom:32px;">Enter your registered Mobile Number, Email, or Profile ID to continue</p>
+
+      <div id="login-error" style="display:none;background:#ffebee;color:#c62828;border:1px solid #ffcdd2;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:0.88rem;"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">Mobile Number / Email / Profile ID *</label>
+          <input type="text" name="mobileOrId" class="form-control" placeholder="e.g. 9841001001 or your@email.com or GNM100201" required/>
+          <div class="form-hint">Use your registered mobile number, email address, or Profile ID</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <div style="position:relative;">
+            <input type="password" name="password" class="form-control" id="password-input" placeholder="Enter your password" required/>
+            <button type="button" onclick="togglePassword()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text-muted);" id="toggle-eye">👁</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+          <button type="button" onclick="showForgotPassword()" style="background:none;border:none;color:var(--maroon);font-size:0.85rem;font-weight:600;cursor:pointer;">Forgot Password?</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Login to My Account</button>
+      </form>
+
+      <p style="text-align:center;font-size:0.88rem;color:var(--text-muted);">
+        New to Global Naidu Matrimony? <a href="register.html" style="color:var(--maroon);font-weight:700;">Register Free →</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal-overlay hidden" id="forgot-modal">
+  <div class="modal-card">
+    <h3>Reset Password</h3>
+    <p>Enter your registered mobile number to receive an OTP</p>
+    <div class="form-group">
+      <label class="form-label">Mobile Number</label>
+      <input type="tel" id="forgot-mobile" class="form-control" placeholder="10-digit mobile" maxlength="10"/>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="sendForgotOTP()">Send OTP</button>
+    <div style="text-align:center;margin-top:12px;">
+      <button onclick="document.getElementById('forgot-modal').classList.add('hidden')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.85rem;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- OTP MODAL -->
+<div class="modal-overlay hidden" id="otp-modal">
+  <div class="modal-card">
+    <h3>Verify Your Mobile</h3>
+    <p>OTP sent to <strong id="otp-mobile-display"></strong></p>
+    <div class="otp-display">
+      <div class="otp-label">📱 Simulated SMS — Your OTP is</div>
+      <div class="otp-code" id="otp-code-display">------</div>
+    </div>
+    <p style="margin-bottom:12px;">Enter the OTP to reset your password</p>
+    <div class="otp-inputs">
+      <input type="text" maxlength="1" inputmode="numeric"/><input type="text" maxlength="1" inputmode="numeric"/>
+      <input type="text" maxlength="1" inputmode="numeric"/><input type="text" maxlength="1" inputmode="numeric"/>
+      <input type="text" maxlength="1" inputmode="numeric"/><input type="text" maxlength="1" inputmode="numeric"/>
+    </div>
+    <div class="otp-timer">Expires in <span id="otp-timer-val">02:00</span></div>
+    <button class="btn btn-primary btn-block" id="verify-otp-btn">Verify OTP</button>
+    <div style="text-align:center;margin-top:12px;">
+      <button id="resend-otp-btn" style="background:none;border:none;color:var(--saffron);font-size:0.85rem;font-weight:600;cursor:pointer;">Resend OTP</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK (COMPAT) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script>
+function showForgotPassword() {
+  document.getElementById('forgot-modal').classList.remove('hidden');
+}
+async function sendForgotOTP() {
+  const mobile = document.getElementById('forgot-mobile').value.trim();
+  if (!/^\d{10}$/.test(mobile)) { showToast('Enter valid 10-digit mobile.','error'); return; }
+  const profiles = await getAllProfiles();
+  const user = profiles.find(p => p.mobile === mobile);
+  if (!user) { showToast('No account found with this mobile number.','error'); return; }
+  document.getElementById('forgot-modal').classList.add('hidden');
+  window._otpSuccessCallback = async () => {
+    const newPass = prompt('OTP verified! Enter your new password:');
+    if (newPass && newPass.length >= 6) {
+      user.password = newPass;
+      await saveProfile(user);
+      showToast('Password reset successful! Please login.','success');
+    }
+  };
+  showOTPModal(mobile, window._otpSuccessCallback);
+}
+// Responsive
+window.addEventListener('resize', () => {
+  if (window.innerWidth < 768) {
+    document.querySelector('body > div').style.gridTemplateColumns = '1fr';
+  }
+});
+if (window.innerWidth < 768) {
+  document.querySelector('body > div[style*="grid-template"]').style.gridTemplateColumns = '1fr';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel – Global Naidu Matrimony</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ADMIN LOGIN SCREEN -->
+<div id="admin-login-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--maroon-dark),var(--crimson));">
+  <link rel="stylesheet" href="styles.css"/>
+  <div style="background:white;border-radius:20px;padding:48px 40px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.3);">
+    <div style="text-align:center;margin-bottom:28px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--maroon);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.75rem;">🛡</div>
+      <h2 style="margin-bottom:6px;">Admin Panel</h2>
+      <p style="color:var(--text-muted);font-size:0.85rem;">Global Naidu Matrimony Administration</p>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Admin Username</label>
+      <input type="text" id="admin-user-input" class="form-control" placeholder="Admin Email" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Admin Password</label>
+      <input type="password" id="admin-pass-input" class="form-control" placeholder="Admin Password" />
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="adminLogin()" style="margin-top:8px;">Login to Admin Panel</button>
+    <div style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--text-muted); opacity: 0.6;">
+      Secure Administrator Access Only
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MAIN PANEL -->
+<div id="admin-panel" style="display:none;">
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand" style="text-decoration:none;">
+        <div class="navbar-logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
+        <div class="navbar-title">
+          <span class="navbar-title-main">Global Naidu Matrimony</span>
+          <span class="navbar-title-sub" style="color:var(--gold-light);">🛡 Admin Panel</span>
+        </div>
+      </a>
+      <div class="navbar-actions">
+        <a href="index.html" class="btn btn-nav-login" style="border-color:rgba(255,255,255,.5);">View Site</a>
+        <button class="btn btn-sm" onclick="adminLogout()" style="background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.3);">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+    <!-- ADMIN SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-title">
+        <h3>Admin Panel</h3>
+        <p>Logged in as Admin</p>
+      </div>
+      <div onclick="adminShowSection('dashboard')" class="admin-nav-item active" id="anav-dashboard">📊 Dashboard</div>
+      <div onclick="adminShowSection('users')" class="admin-nav-item" id="anav-users">👥 Manage Profiles</div>
+      <div onclick="adminShowSection('stories')" class="admin-nav-item" id="anav-stories">💑 Success Stories</div>
+      <div onclick="adminShowSection('interests')" class="admin-nav-item" id="anav-interests">❤ Interests Log</div>
+      <div onclick="adminShowSection('broadcast')" class="admin-nav-item" id="anav-broadcast">📢 Broadcast</div>
+    </aside>
+
+    <!-- ADMIN MAIN -->
+    <main class="admin-main">
+      <!-- DASHBOARD SECTION -->
+      <div id="asec-dashboard">
+        <h2 style="margin-bottom:24px;">Overview Dashboard</h2>
+        <div class="admin-stats" id="admin-stat-cards"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div style="background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);">
+            <h4 style="margin-bottom:16px;font-size:1rem;color:var(--maroon);">Recent Registrations</h4>
+            <div id="recent-reg-list"></div>
+          </div>
+          <div style="background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);">
+            <h4 style="margin-bottom:16px;font-size:1rem;color:var(--maroon);">Quick Stats</h4>
+            <div id="quick-stats-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS SECTION -->
+      <div id="asec-users" style="display:none;">
+        <div class="admin-section-header">
+          <h2>Manage Profiles</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="user-search-input" class="form-control" placeholder="Search by name or ID..." style="width:240px;" oninput="filterAdminUsers()"/>
+            <select class="form-control" style="width:140px;" onchange="filterAdminUsers()" id="user-filter-gender">
+              <option value="">All Genders</option>
+              <option value="Male">Grooms</option>
+              <option value="Female">Brides</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table" id="users-table">
+            <thead><tr>
+              <th>Profile ID</th><th>Name</th><th>Age / Gender</th>
+              <th>Education</th><th>Location</th><th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STORIES SECTION -->
+      <div id="asec-stories" style="display:none;">
+        <div class="admin-section-header">
+          <h2>Success Stories</h2>
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('add-story-modal').classList.remove('hidden')">+ Add New Story</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table" id="stories-table">
+            <thead><tr>
+              <th>ID</th><th>Couple Names</th><th>Married</th><th>City</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="stories-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERESTS SECTION -->
+      <div id="asec-interests" style="display:none;">
+        <h2 style="margin-bottom:24px;">Interest Log</h2>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>From</th><th>To</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody id="interests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BROADCAST SECTION -->
+      <div id="asec-broadcast" style="display:none;">
+        <h2 style="margin-bottom:24px;">Broadcast Message</h2>
+        <div style="background:white;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-sm);max-width:600px;">
+          <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.88rem;">Send a notification/announcement to all registered members (simulated).</p>
+          <div class="form-group">
+            <label class="form-label">Message Title</label>
+            <input type="text" id="bc-title" class="form-control" placeholder="e.g. Mega Match Event — Register Now!"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message Body</label>
+            <textarea id="bc-body" class="form-control" rows="5" placeholder="Write your announcement here..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Send To</label>
+            <select class="form-control" id="bc-audience">
+              <option value="all">All Members</option>
+              <option value="Female">Brides Only</option>
+              <option value="Male">Grooms Only</option>
+              <option value="premium">Premium Members</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="sendBroadcast()">Send Broadcast</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADD STORY MODAL -->
+<div class="modal-overlay hidden" id="add-story-modal">
+  <div class="modal-card" style="max-width:500px;">
+    <h3>Add Success Story</h3>
+    <div class="form-group"><label class="form-label">Couple Names</label><input type="text" id="as-names" class="form-control" placeholder="Lakshmi & Ravi"/></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Marriage Date</label><input type="text" id="as-date" class="form-control" placeholder="March 2025"/></div>
+      <div class="form-group"><label class="form-label">City</label><input type="text" id="as-city" class="form-control" placeholder="Hyderabad"/></div>
+    </div>
+    <div class="form-group"><label class="form-label">Testimonial</label><textarea id="as-text" class="form-control" rows="3" placeholder="Their story..."></textarea></div>
+    <button class="btn btn-primary btn-block" onclick="addStory()">Add Story</button>
+    <div style="text-align:center;margin-top:10px;"><button onclick="document.getElementById('add-story-modal').classList.add('hidden')" style="background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:0.85rem;">Cancel</button></div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK (COMPAT) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Naidu Profiles – Global Naidu Matrimony</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
+      <div class="navbar-title">
+        <span class="navbar-title-main">Global Naidu Matrimony</span>
+        <span class="navbar-title-sub">The No.1 Matrimony for Naidus</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <a href="index.html">Home</a>
+      <a href="search.html" class="active">Search</a>
+      <a href="success-stories.html">Success Stories</a>
+      <a href="dashboard.html" class="nav-dashboard-link" style="display:none">My Dashboard</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-nav-login nav-login-link">Login</a>
+      <a href="register.html" class="btn btn-nav-register nav-register-link">Register Free</a>
+      <a href="#" class="btn btn-sm nav-logout-link" style="display:none;color:white;border-color:rgba(255,255,255,.5);background:transparent;border:1.5px solid rgba(255,255,255,.5);">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero" style="padding:36px 24px;">
+  <h1 style="font-size:2rem;">Search Naidu Profiles</h1>
+  <p>Find your perfect match with our advanced search filters</p>
+</div>
+
+<div class="search-layout">
+  <!-- SIDEBAR FILTERS -->
+  <aside class="search-sidebar">
+    <h3>🔍 Filter Profiles</h3>
+    <div class="filter-group">
+      <label>Looking For</label>
+      <select id="f-gender" class="form-control" onchange="applyFilters()">
+        <option value="">Brides &amp; Grooms</option>
+        <option value="Female">Brides</option>
+        <option value="Male">Grooms</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Age Range</label>
+      <div class="filter-range">
+        <select id="f-age-from" class="form-control" onchange="applyFilters()">
+          <option value="">From</option>
+          <option>20</option><option>22</option><option>24</option><option>25</option>
+          <option>27</option><option>28</option><option>30</option><option>32</option><option>35</option>
+        </select>
+        <span>to</span>
+        <select id="f-age-to" class="form-control" onchange="applyFilters()">
+          <option value="">To</option>
+          <option>25</option><option>27</option><option>28</option><option>30</option>
+          <option>32</option><option>35</option><option>38</option><option>40</option><option>45</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label>Sub-Caste</label>
+      <select id="f-subcaste" class="form-control" onchange="applyFilters()">
+        <option value="">All Naidu</option>
+        <option>Kamma Naidu</option><option>Velama Naidu</option>
+        <option>Kapu Naidu</option><option>Balija Naidu</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Star (Nakshatra)</label>
+      <select id="f-star" class="form-control" onchange="applyFilters()">
+        <option value="">Any Star</option>
+        <option>Ashwini</option><option>Bharani</option><option>Krittika</option><option>Rohini</option>
+        <option>Mrigasira</option><option>Punarvasu</option><option>Pushya</option>
+        <option>Magha</option><option>Hasta</option><option>Chitra</option><option>Swati</option>
+        <option>Visakha</option><option>Anuradha</option><option>Jyeshta</option>
+        <option>Sravana</option><option>Dhanistha</option><option>Shatabhisha</option>
+        <option>Poorvabhadra</option><option>Revati</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Rasi (Zodiac)</label>
+      <select id="f-rasi" class="form-control" onchange="applyFilters()">
+        <option value="">Any Rasi</option>
+        <option>Mesha</option><option>Vrishabha</option><option>Mithuna</option><option>Kataka</option>
+        <option>Simha</option><option>Kanya</option><option>Tula</option><option>Vrischika</option>
+        <option>Dhanus</option><option>Makara</option><option>Kumbha</option><option>Meena</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Education</label>
+      <select id="f-education" class="form-control" onchange="applyFilters()">
+        <option value="">Any Education</option>
+        <option>B.Tech / B.E.</option><option>MBA</option><option>MBBS</option><option>CA</option>
+        <option>Ph.D.</option><option>LLB</option><option>B.Sc.</option><option>B.Com.</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>State</label>
+      <select id="f-state" class="form-control" onchange="applyFilters()">
+        <option value="">Any State</option>
+        <option>Andhra Pradesh</option><option>Telangana</option><option>Tamil Nadu</option>
+        <option>Karnataka</option><option>Maharashtra</option><option>Delhi</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Marital Status</label>
+      <select id="f-marital" class="form-control" onchange="applyFilters()">
+        <option value="">Any</option>
+        <option>Never Married</option><option>Divorced</option><option>Widowed</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Annual Income</label>
+      <select id="f-income" class="form-control" onchange="applyFilters()">
+        <option value="">Any Income</option>
+        <option>3-5 Lakhs</option><option>5-7 Lakhs</option><option>7-10 Lakhs</option>
+        <option>10-15 Lakhs</option><option>15-20 Lakhs</option><option>20 Lakhs+</option>
+      </select>
+    </div>
+    <button class="btn btn-secondary btn-block" onclick="clearFilters()" style="margin-top:8px;">Clear All Filters</button>
+  </aside>
+
+  <!-- SEARCH RESULTS -->
+  <div class="search-main">
+    <div class="search-header-bar">
+      <div class="search-results-count">Showing <strong id="result-count">0</strong> profiles</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <label style="font-size:0.82rem;color:var(--text-muted);">Sort by:</label>
+        <select class="form-control" style="width:auto;padding:8px 12px;font-size:0.82rem;" onchange="applySortChange(this.value)" id="sort-select">
+          <option value="recent">Recently Joined</option>
+          <option value="age-asc">Age: Low to High</option>
+          <option value="age-desc">Age: High to Low</option>
+          <option value="premium">Premium First</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-grid" id="search-results-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:60px;" class="loading-spinner"><div class="spinner"></div></div>
+    </div>
+    <div id="no-results" class="empty-state" style="display:none;">
+      <div class="empty-state-icon">🔍</div>
+      <h3>No profiles match your filters</h3>
+      <p>Try adjusting your search criteria</p>
+      <button class="btn btn-primary" style="margin-top:16px;" onclick="clearFilters()">Clear Filters</button>
+    </div>
+    <div style="text-align:center;margin-top:32px;" id="load-more-section" style="display:none;">
+      <button class="btn btn-secondary" onclick="loadMore()">Load More Profiles</button>
+    </div>
+  </div>
+</div>
+
+<!-- OTP MODAL (for send interest when not logged in) -->
+<div class="modal-overlay hidden" id="login-prompt-modal">
+  <div class="modal-card" style="text-align:center;">
+    <div style="font-size:2.5rem;margin-bottom:12px;">🔒</div>
+    <h3>Login to View Full Profile</h3>
+    <p style="margin-bottom:24px;">Register or login for free to send interest and view contact details of matches.</p>
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <a href="register.html" class="btn btn-primary">Register Free</a>
+      <a href="login.html" class="btn btn-secondary">Login</a>
+    </div>
+    <div style="margin-top:12px;">
+      <button onclick="document.getElementById('login-prompt-modal').classList.add('hidden')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.85rem;">Go Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK (COMPAT) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script src="app.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

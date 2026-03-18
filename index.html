@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Global Naidu Matrimony - No.1 Matrimony Site for Naidus</title>
+  <meta name="description" content="Global Naidu Matrimony is the No.1 exclusive matrimony service for the Naidu community. Find your perfect life partner with verified profiles, advanced search, and expert matchmaking."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7b1c1c" />
+</head>
+<body>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><span class="trust-icon">✔</span> 100% Verified Profiles</div>
+    <div class="trust-item"><span class="trust-icon">🔒</span> Safe &amp; Secure</div>
+    <div class="trust-item"><span class="trust-icon">🏆</span> Award Winning Service</div>
+    <div class="trust-item"><span class="trust-icon">📞</span> 24/7 Support</div>
+    <div class="trust-item"><span class="trust-icon">❤</span> 50,000+ Happy Couples</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+      </div>
+      <div class="navbar-title">
+        <span class="navbar-title-main">Global Naidu Matrimony</span>
+        <span class="navbar-title-sub">The No.1 Matrimony for Naidus</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="search.html">Search</a>
+      <a href="success-stories.html">Success Stories</a>
+      <a href="dashboard.html" class="nav-dashboard-link" style="display:none">My Dashboard</a>
+    </div>
+    <div class="navbar-actions">
+      <div class="user-chip" style="display:none" id="user-chip-nav">
+        <div class="user-chip-avatar" id="nav-avatar">?</div>
+        <span class="nav-username"></span>
+      </div>
+      <a href="login.html" class="btn btn-nav-login nav-login-link">Login</a>
+      <a href="register.html" class="btn btn-nav-register nav-register-link">Register Free</a>
+      <a href="#" class="btn btn-sm btn-secondary nav-logout-link" style="display:none;color:white;border-color:white;background:transparent;">Logout</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">No.1 &amp; Official Matrimony Service for Naidus</div>
+      <h1 class="hero-title">Find Your Perfect <span>Naidu</span> Life Partner</h1>
+      <p class="hero-subtitle">Join over 50,000 genuine Naidu profiles from across India and abroad. Trusted by families for over 10 years.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-number">50K+</span>
+          <span class="hero-stat-label">Verified Profiles</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">10+</span>
+          <span class="hero-stat-label">Years of Service</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">5000+</span>
+          <span class="hero-stat-label">Happy Couples</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">140+</span>
+          <span class="hero-stat-label">Branches Across India</span>
+        </div>
+      </div>
+    </div>
+    <!-- REGISTRATION CARD -->
+    <div class="hero-form-card">
+      <h3>Find Your Match</h3>
+      <p>Register free and start your journey today</p>
+      <div class="form-tabs">
+        <button class="form-tab active" data-tab="tab-bride" data-gender="Male" id="tab-groom-btn">For Groom</button>
+        <button class="form-tab" data-tab="tab-groom" data-gender="Female" id="tab-bride-btn">For Bride</button>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label class="form-label">Profile For</label>
+        <div class="profile-for-grid">
+          <button class="profile-for-btn selected">Myself</button>
+          <button class="profile-for-btn">Son</button>
+          <button class="profile-for-btn">Daughter</button>
+          <button class="profile-for-btn">Brother</button>
+          <button class="profile-for-btn">Sister</button>
+          <button class="profile-for-btn">Relative</button>
+        </div>
+      </div>
+      <form id="home-register-form">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" name="name" class="form-control" placeholder="Enter full name" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number *</label>
+          <input type="tel" name="mobile" class="form-control" placeholder="10-digit mobile number" maxlength="10" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth *</label>
+          <input type="date" name="dob" class="form-control" required/>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:8px;">
+          Register Free — Find Matches Now
+        </button>
+      </form>
+      <p style="font-size:0.75rem;color:#888;text-align:center;margin-top:12px;">
+        By registering, you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item">
+      <span class="stat-number">50,000+</span>
+      <span class="stat-label">Naidu Profiles</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">10+</span>
+      <span class="stat-label">Years Serving</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">5,000+</span>
+      <span class="stat-label">Marriages Conducted</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">Verified Numbers</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">140+</span>
+      <span class="stat-label">Branches in India</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED BRIDES & GROOMS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-divider"><span>❋</span></div>
+      <h2>Featured Naidu Brides &amp; Grooms</h2>
+      <p>Browse recently joined verified profiles from the Naidu community</p>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:32px;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="show-brides-btn" onclick="filterFeatured('Female')">View Brides</button>
+      <button class="btn btn-secondary" id="show-grooms-btn" onclick="filterFeatured('Male')">View Grooms</button>
+    </div>
+    <div class="profiles-grid" id="featured-profiles-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:40px;" class="loading-spinner"><div class="spinner"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="search.html" class="btn btn-secondary btn-lg">View All Profiles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-divider"><span>❋</span></div>
+      <h2>How It Works</h2>
+      <p>Your journey to finding the perfect partner in just 3 simple steps</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-number">1</div>
+        <h3>Create Your Profile</h3>
+        <p>Register for free and create a detailed profile with your personal, educational, and family details. Our quick form takes just minutes.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-number">2</div>
+        <h3>Browse &amp; Find Matches</h3>
+        <p>Use our advanced search filters to find compatible Naidu matches based on age, location, education, star, rasi, and more.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-number">3</div>
+        <h3>Connect &amp; Celebrate</h3>
+        <p>Send interest, connect with families, and begin your journey to a happy, blessed marriage within your Naidu community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAIDU MARRIAGE CEREMONIES -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-divider"><span>❋</span></div>
+      <h2>Traditional Naidu Marriage Ceremonies</h2>
+      <p>Echoing the rich cultural heritage and sacred traditions of Naidu weddings</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+      <div style="background:white;padding:24px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+        <h4 style="color:var(--maroon);margin-bottom:12px;font-size:1.1rem;">Nischitartham (Engagement)</h4>
+        <p style="font-size:0.88rem;color:var(--text-medium);line-height:1.6;">The formal announcement of the wedding where families exchange gifts and clothes. The wedding date is fixed by priests according to auspicious muhurthams.</p>
+      </div>
+      <div style="background:white;padding:24px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+        <h4 style="color:var(--maroon);margin-bottom:12px;font-size:1.1rem;">Pellikuthuru/Pellikoduku</h4>
+        <p style="font-size:0.88rem;color:var(--text-medium);line-height:1.6;">A beautiful ceremony where the bride and groom are smeared with turmeric and oil in their respective homes, preparing them for the sacred union.</p>
+      </div>
+      <div style="background:white;padding:24px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+        <h4 style="color:var(--maroon);margin-bottom:12px;font-size:1.1rem;">Kanyadaan & Mangalsutra</h4>
+        <p style="font-size:0.88rem;color:var(--text-medium);line-height:1.6;">The core rituals where the father gives away the daughter, followed by the groom tying the Mangalsutra, signifying an eternal bond of love and respect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-divider"><span>❋</span></div>
+      <h2>Our Happy Couples</h2>
+      <p>Real stories from families who found their perfect Naidu match with us</p>
+    </div>
+    <div class="stories-grid" id="home-stories-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:40px;" class="loading-spinner"><div class="spinner"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="success-stories.html" class="btn btn-secondary btn-lg">Read All Success Stories →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BROWSE BY SECTION -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-divider"><span>❋</span></div>
+      <h2>Browse Profiles By</h2>
+      <p>Find your perfect match the way that suits you best</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;max-width:900px;margin:0 auto;">
+      <a href="search.html?star=Rohini" class="browse-by-card" onclick="filterByParam('star','Rohini',event)"><span>⭐</span><span>Star / Nakshatra</span></a>
+      <a href="search.html?rasi=Vrishabha" class="browse-by-card" onclick="filterByParam('rasi','Vrishabha',event)"><span>♉</span><span>Rasi / Zodiac</span></a>
+      <a href="search.html?state=Tamil+Nadu" class="browse-by-card" onclick="filterByParam('state','Tamil Nadu',event)"><span>📍</span><span>Location</span></a>
+      <a href="search.html?education=B.Tech" class="browse-by-card" onclick="filterByParam('education','B.Tech',event)"><span>🎓</span><span>Education</span></a>
+      <a href="search.html?occupation=Software+Engineer" class="browse-by-card" onclick="filterByParam('occupation','Software Engineer',event)"><span>💼</span><span>Profession</span></a>
+      <a href="search.html?subCaste=Kamma+Naidu" class="browse-by-card" onclick="filterByParam('subCaste','Kamma Naidu',event)"><span>🏡</span><span>Sub-Caste</span></a>
+    </div>
+  </div>
+</section>
+<style>
+.browse-by-card {
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  padding:24px 16px; background:var(--white); border-radius:var(--radius);
+  border:1.5px solid var(--border); text-align:center; transition:var(--transition);
+  color:var(--text-medium); font-size:0.88rem; font-weight:500; text-decoration:none;
+}
+.browse-by-card span:first-child { font-size:2rem; }
+.browse-by-card:hover { border-color:var(--gold); background:var(--gold-pale); color:var(--maroon); transform:translateY(-4px); box-shadow:var(--shadow); }
+</style>
+
+<!-- APP DOWNLOAD BANNER -->
+<div class="app-banner">
+  <h2>Get the Global Naidu Matrimony App</h2>
+  <p>Available on Android &amp; iOS. Browse profiles, send interests, and connect — on the go!</p>
+  <div class="app-store-btns">
+    <div class="app-store-btn">
+      <span style="font-size:1.8rem">▶</span>
+      <div style="text-align:left">
+        <div style="font-size:0.68rem;color:#999;">GET IT ON</div>
+        <div style="font-size:1rem;color:var(--maroon);font-weight:700;">Google Play</div>
+      </div>
+    </div>
+    <div class="app-store-btn">
+      <span style="font-size:1.8rem">🍎</span>
+      <div style="text-align:left">
+        <div style="font-size:0.68rem;color:#999;">DOWNLOAD ON THE</div>
+        <div style="font-size:1rem;color:var(--maroon);font-weight:700;">App Store</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Global Naidu Matrimony</h3>
+        <p>The No.1 and most trusted exclusive matrimony service for the Naidu community. Helping families across India and abroad find compatible, verified life partners since 2014.</p>
+        <div style="margin-top:16px;font-size:0.82rem;color:rgba(255,255,255,0.4);">
+          📞 1800-XXX-XXXX (Toll Free) &nbsp;|&nbsp; ✉ support@gnmatrimony.com
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="register.html">Register Free</a>
+        <a href="login.html">Login</a>
+        <a href="search.html">Search Profiles</a>
+        <a href="success-stories.html">Success Stories</a>
+      </div>
+      <div class="footer-col">
+        <h4>Browse By</h4>
+        <a href="search.html">Naidu Brides</a>
+        <a href="search.html">Naidu Grooms</a>
+        <a href="search.html">Kamma Naidu</a>
+        <a href="search.html">Velama Naidu</a>
+        <a href="search.html">Kapu Naidu</a>
+        <a href="search.html">Balija Naidu</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Branch Locator</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Global Naidu Matrimony. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Help</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- OTP MODAL -->
+<div class="modal-overlay hidden" id="otp-modal">
+  <div class="modal-card">
+    <h3>Verify Your Mobile</h3>
+    <p>We've sent a 6-digit OTP to <strong id="otp-mobile-display"></strong></p>
+    <div class="otp-display">
+      <div class="otp-label">📱 Simulated SMS — Your OTP is</div>
+      <div class="otp-code" id="otp-code-display">------</div>
+    </div>
+    <p style="margin-bottom:12px;">Enter the OTP below to verify your number</p>
+    <div class="otp-inputs">
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off"/>
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off"/>
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off"/>
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off"/>
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off"/>
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off"/>
+    </div>
+    <div class="otp-timer">OTP expires in <span id="otp-timer-val">02:00</span></div>
+    <button class="btn btn-primary btn-block" id="verify-otp-btn">Verify OTP</button>
+    <div style="text-align:center;margin-top:12px;">
+      <button id="resend-otp-btn" style="background:none;border:none;color:var(--saffron);font-size:0.85rem;font-weight:600;cursor:pointer;">Resend OTP</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK (COMPAT) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script>
+let currentFeaturedGender = 'Female';
+
+async function filterFeatured(gender) {
+  currentFeaturedGender = gender;
+  document.getElementById('show-brides-btn').className = gender === 'Female' ? 'btn btn-primary' : 'btn btn-secondary';
+  document.getElementById('show-grooms-btn').className = gender === 'Male' ? 'btn btn-primary' : 'btn btn-secondary';
+  await renderFeaturedProfiles();
+}
+
+async function renderFeaturedProfiles() {
+  const grid = document.getElementById('featured-profiles-grid');
+  const allProfiles = await getAllProfiles();
+  const all = allProfiles.filter(p => p.gender === currentFeaturedGender).slice(0, 8);
+  if (!all.length) { grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">😔</div><h3>No profiles yet</h3></div>'; return; }
+  grid.innerHTML = all.map(p => `
+    <div class="profile-card" onclick="window.location.href='profile.html?id=${p.id}'">
+      <div class="profile-card-avatar" style="background:${p.gender==='Female'?'linear-gradient(135deg,#c2185b,#880e4f)':'linear-gradient(135deg,#1565c0,#0d47a1)'}">
+        <div class="profile-card-avatar-initials">${getInitials(p.name)}</div>
+        ${p.premium ? '<div class="profile-card-badge">Premium</div>' : ''}
+        ${p.verified ? '<div class="profile-card-badge profile-card-verified" style="top:12px;left:12px;right:auto;">✔ Verified</div>' : ''}
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-card-id">${p.id}</div>
+        <div class="profile-card-name">${p.name}</div>
+        <div class="profile-card-details">
+          <span>🎂 ${p.age} yrs • ${p.height}</span>
+          <span>🎓 ${truncate(p.education,26)}</span>
+          <span>💼 ${truncate(p.occupation,26)}</span>
+          <span>📍 ${p.city}, ${p.state}</span>
+        </div>
+      </div>
+      <div class="profile-card-actions">
+        <a class="btn btn-primary btn-sm" href="profile.html?id=${p.id}">View Profile</a>
+        <button class="btn btn-secondary btn-sm" onclick="sendInterestCard(event,'${p.id}')">Send ❤</button>
+      </div>
+    </div>`).join('');
+}
+
+async function sendInterestCard(e, id) {
+  e.stopPropagation();
+  const user = getCurrentUser();
+  if (!user) { window.location.href = 'login.html'; return; }
+  await saveInterest({ from: user.id, to: id, date: new Date().toISOString(), status: 'Pending' });
+  showToast('Interest sent successfully! ❤', 'success');
+}
+
+function filterByParam(key, val, e) {
+  e.preventDefault();
+  sessionStorage.setItem('search_filter', JSON.stringify({ [key]: val }));
+  window.location.href = 'search.html';
+}
+
+async function renderHomeStories() {
+  const grid = document.getElementById('home-stories-grid');
+  const allStories = await getSuccessStories();
+  const stories = allStories.slice(0, 3);
+  if (!stories.length) { grid.innerHTML = '<div class="empty-state"><p>No stories yet.</p></div>'; return; }
+  const colors = [
+    ['linear-gradient(135deg,#c2185b,#880e4f)', 'linear-gradient(135deg,#1565c0,#0d47a1)'],
+    ['linear-gradient(135deg,#e91e8c,#c2185b)', 'linear-gradient(135deg,#4a90d9,#1a5276)'],
+    ['linear-gradient(135deg,#d81b60,#ad1457)', 'linear-gradient(135deg,#1976d2,#1565c0)'],
+  ];
+  grid.innerHTML = stories.map((s, i) => {
+    const names = s.brideName.split(' & ');
+    const [c1, c2] = colors[i % colors.length];
+    return `<div class="story-card">
+      <div class="story-couple">
+        <div class="story-couple-avatars" style="width:86px;height:52px;position:relative;">
+          <div class="avatar" style="background:${c1};position:absolute;left:0;top:0;">${names[0]?.[0]||'B'}</div>
+          <div class="avatar" style="background:${c2};position:absolute;left:30px;top:0;">${names[1]?.[0]||'G'}</div>
+        </div>
+        <div style="margin-left:44px;">
+          <div class="story-couple-names">${s.brideName}</div>
+          <div class="story-couple-date">Married: ${s.marriedDate}</div>
+        </div>
+      </div>
+      <div class="story-testimonial">"${s.testimonial}"</div>
+      <div class="story-location">📍 ${s.city}</div>
+    </div>`;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await renderFeaturedProfiles();
+  await renderHomeStories();
+  // Nav update for logged-in user
+  const user = getCurrentUser();
+  if (user) {
+    const chip = document.getElementById('user-chip-nav');
+    const avatarEl = document.getElementById('nav-avatar');
+    if (chip) chip.style.display = 'flex';
+    if (avatarEl) avatarEl.textContent = getInitials(user.name);
+  }
+  // Hamburger
+  document.getElementById('hamburger-btn')?.addEventListener('click', () => {
+    const nav = document.querySelector('.navbar-nav');
+    nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+    nav.style.flexDirection = 'column';
+    nav.style.position = 'absolute';
+    nav.style.top = '70px';
+    nav.style.left = '0';
+    nav.style.right = '0';
+    nav.style.background = 'var(--maroon)';
+    nav.style.padding = '12px';
+  });
+});
+</script>
+<!-- FLOATING CONTACT BUTTON -->
+<a href="tel:6374217203" class="floating-contact" title="Contact Us 24/7">
+  <span style="font-size:1.4rem;">📞</span>
+  <div class="contact-text">
+    <div style="font-size:0.7rem;font-weight:400;opacity:0.8;">24/7 Support</div>
+    <div style="font-size:0.95rem;font-weight:700;">6374217203</div>
+  </div>
+</a>
+
+<style>
+.floating-contact {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--maroon);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 32px rgba(123, 28, 28, 0.4);
+  text-decoration: none;
+  z-index: 9999;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.floating-contact:hover {
+  transform: scale(1.05) translateY(-5px);
+  background: var(--crimson);
+  box-shadow: 0 12px 40px rgba(123, 28, 28, 0.5);
+}
+.contact-text {
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 768px) {
+  .floating-contact {
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 16px;
+  }
+  .contact-text { display: none; }
+}
+</style>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      console.log('SW registered:', reg);
+    }).catch(err => {
+      console.log('SW registration failed:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
